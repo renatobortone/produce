@@ -1,0 +1,17 @@
+services:
+  worker:
+    build: .
+    container_name: produce
+    env_file: .env
+    restart: unless-stopped    # 🔁 reinicia se cair ou após reboot da VM
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(0)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    # Se precisar de volumes para persistir algo, adicione aqui:
+    # volumes:
+    #   - /dados/host:/app/data
+    # Se quiser que o worker tenha logs visíveis no terminal:
+    tty: true
+    stdin_open: true
