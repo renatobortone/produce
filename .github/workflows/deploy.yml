@@ -15,7 +15,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           source: "."
-          target: "/opt/seu-projeto"
+          target: "/opt/produce"
       - name: Build & Up
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -23,7 +23,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           script: |
-            cd /opt/seu-projeto
+            cd /opt/produce
             docker compose build
             docker compose up -d
-            sudo systemctl restart seu-projeto.service || true
+            sudo systemctl restart produce.service || true
