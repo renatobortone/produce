@@ -20,10 +20,10 @@ jobs:
       - name: Build & Up
         uses: appleboy/ssh-action@v1.2.0
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT}}
+          host: '200.98.65.138'
+          username: 'root'
+          key: '50!3D4b8'
+          port: '22'
           script: |
             cd /opt/produce
             docker compose build
