@@ -18,6 +18,7 @@ jobs:
           port: ${{ secrets.SSH_PORT}}
           source: "."
           target: "/opt/produce"
+          command_timeout: 30m
       - name: Build & Up
         uses: appleboy/ssh-action@v1.2.0
         with:
