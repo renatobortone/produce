@@ -18,7 +18,6 @@ jobs:
           port: ${{ secrets.SSH_PORT}}
           source: "."
           target: "/opt/produce"
-          command_timeout: 30m
       - name: Build & Up
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -26,6 +25,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT}}
+          command_timeout: 30m
           script: |
             cd /opt/produce
             docker compose build
