@@ -3,6 +3,7 @@ FROM apify/actor-node-puppeteer-chrome:18-24.22.2
 
 # Cria usuário não-root
 # RUN addgroup -S app && adduser -S app -G app
+RUN apt install -y xvfb
 
 WORKDIR /app
 USER root
