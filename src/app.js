@@ -1,11 +1,12 @@
 // leitor de qr code
 const qrcode = require('qrcode-terminal');
-const { Client, Buttons, List, MessageMedia } = require('whatsapp-web.js'); // Mudança Buttons
+const { Client, Buttons, List, MessageMedia, LocalAuth } = require('whatsapp-web.js'); // Mudança Buttons
 const client = new Client({
         puppeteer: {
-        args: ['--no-sandbox', '--disable-setuid-sandbox']
-    }
-});
+            headless: true,
+            args: [ '--no-sandbox', '--disable-gpu', ],
+        },
+    });
 // serviço de leitura do qr code
 client.on('qr', qr => {
     qrcode.generate(qr, { small: true });
